@@ -87,7 +87,7 @@ const CERTIFICATIONS = [
 
 export default function SkillsEducation() {
   return (
-    <section id="skills" className="relative w-full bg-[#0a0a0a] text-white py-32 px-6 md:px-12 border-t border-neutral-900 overflow-hidden">
+    <section id="skills" className="relative w-full bg-[#0a0a0a] text-white py-32 px-6 md:px-12 border-t border-neutral-900 overflow-hidden scroll-mt-20">
       {/* Floating Animated Ambient Glow Orbs */}
       <motion.div
         animate={{
@@ -146,11 +146,12 @@ export default function SkillsEducation() {
 
         {/* LeetCode Special Callout Banner with Interactive Pulse */}
         <motion.div
-          initial={{ opacity: 0, y: 40, scale: 0.95 }}
+          initial={{ opacity: 0, y: 30, scale: 0.97 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ type: 'spring', stiffness: 70, damping: 15 }}
-          whileHover={{ scale: 1.02, y: -2 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          whileHover={{ scale: 1.015, y: -2 }}
+          style={{ willChange: 'transform, opacity' }}
           className="mb-16 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#161616] via-[#1f1414] to-[#161616] border border-neutral-800 hover:border-[#ff2a2a]/60 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl transition-all duration-300 relative overflow-hidden group"
         >
           {/* Subtle animated light sweep */}
@@ -211,16 +212,16 @@ export default function SkillsEducation() {
             {SKILL_CATEGORIES.map((cat, idx) => (
               <motion.div
                 key={cat.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                initial={{ opacity: 0, y: 35, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  type: 'spring',
-                  stiffness: 60,
-                  damping: 14,
-                  delay: idx * 0.1,
+                  duration: 0.55,
+                  delay: idx * 0.08,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
-                whileHover={{ y: -8, scale: 1.02 }}
+                whileHover={{ y: -6, scale: 1.02 }}
+                style={{ willChange: 'transform, opacity' }}
                 className="p-6 rounded-3xl bg-[#141414] border border-neutral-800/90 hover:border-[#ff2a2a]/60 transition-all duration-300 flex flex-col justify-between shadow-xl hover:shadow-[0_15px_40px_rgba(255,42,42,0.18)] group relative overflow-hidden"
               >
                 {/* Top Subtle Shimmer Border */}
@@ -313,11 +314,12 @@ export default function SkillsEducation() {
               {EDUCATION_HISTORY.map((edu, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, x: -40 }}
+                  initial={{ opacity: 0, x: -30 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: i * 0.15 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
                   whileHover={{ x: 6 }}
+                  style={{ willChange: 'transform, opacity' }}
                   className="relative group transition-transform"
                 >
                   {/* Timeline Glowing Dot */}
@@ -367,11 +369,12 @@ export default function SkillsEducation() {
               {CERTIFICATIONS.map((cert, idx) => (
                 <motion.div
                   key={cert.title}
-                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                  initial={{ opacity: 0, y: 30, scale: 0.96 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.15 }}
-                  whileHover={{ scale: 1.03, y: -4 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={{ scale: 1.025, y: -4 }}
+                  style={{ willChange: 'transform, opacity' }}
                   className="p-6 rounded-2xl bg-[#141414] border border-neutral-800/90 hover:border-[#ff2a2a]/60 transition-all shadow-lg hover:shadow-[0_12px_35px_rgba(255,42,42,0.18)] relative overflow-hidden group"
                 >
                   <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/5 to-transparent pointer-events-none" />

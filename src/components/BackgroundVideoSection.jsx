@@ -25,6 +25,8 @@ export default function BackgroundVideoSection() {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentFrameDisplay, setCurrentFrameDisplay] = useState(1);
+  const lastRenderedIdx = useRef(-1);
+  const isVisible = useRef(true);
 
   // Animation state references
   const animState = useRef({
@@ -47,7 +49,7 @@ export default function BackgroundVideoSection() {
     const cw = canvas.width;
     const ch = canvas.height;
 
-    // Clear canvas so the dynamic background seamlessly shows through
+    // Clear canvas
     ctx.clearRect(0, 0, cw, ch);
 
     const imgW = img.naturalWidth || 720;
@@ -55,15 +57,14 @@ export default function BackgroundVideoSection() {
     const imgRatio = imgW / imgH;
     const canvasRatio = cw / ch;
 
-    // 1. WIDE ATMOSPHERIC REEL LAYER (Spans entire width across desktop widescreen)
+    // 1. WIDE ATMOSPHERIC REEL LAYER (Lightweight without CPU-blocking blur filters)
     if (canvasRatio > imgRatio) {
       ctx.save();
       const bgW = cw;
       const bgH = cw / imgRatio;
       const bgX = 0;
       const bgY = (ch - bgH) / 2;
-      ctx.filter = 'blur(45px) brightness(0.8) saturate(1.3)';
-      ctx.globalAlpha = 0.42;
+      ctx.globalAlpha = 0.25;
       ctx.drawImage(img, bgX, bgY, bgW, bgH);
       ctx.restore();
     }
@@ -72,20 +73,18 @@ export default function BackgroundVideoSection() {
     let drawW, drawH, drawX, drawY;
 
     if (canvasRatio > imgRatio) {
-      // Desktop widescreen: scale generously to 96% of stage height
       drawH = ch * 0.96;
       drawW = drawH * imgRatio;
       drawX = (cw - drawW) / 2;
       drawY = (ch - drawH) / 2;
     } else {
-      // Mobile portrait: fit full width
       drawW = cw;
       drawH = cw / imgRatio;
       drawX = 0;
       drawY = (ch - drawH) / 2;
     }
 
-    // Draw central sharp video frame with subtle rounded frame
+    // Draw central sharp video frame with rounded corners
     ctx.save();
     const cornerRadius = canvasRatio > imgRatio ? 22 : 0;
     if (cornerRadius > 0) {
@@ -111,8 +110,6 @@ export default function BackgroundVideoSection() {
       }
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
       ctx.lineWidth = 2;
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.4)';
-      ctx.shadowBlur = 20;
       ctx.stroke();
       ctx.restore();
     }
@@ -121,37 +118,58 @@ export default function BackgroundVideoSection() {
   // Main animation tick
   const tick = useCallback(() => {
     const s = animState.current;
+    if (!isVisible.current) {
+      s.rafId = null;
+      return;
+    }
+
+    let shouldContinue = false;
 
     if (s.isPlaying) {
       // Autoplay mode
       s.current = (s.current + s.playSpeed) % TOTAL_FRAMES;
       s.target = s.current;
+      shouldContinue = true;
     } else {
       // Scroll-scrub lerp mode
       const diff = s.target - s.current;
       if (Math.abs(diff) > 0.05) {
-        s.current += diff * 0.14;
+        s.current += diff * 0.16;
+        shouldContinue = true;
       } else {
         s.current = s.target;
       }
     }
 
     const frameIdx = Math.round(s.current);
-    renderFrame(frameIdx);
+    if (frameIdx !== lastRenderedIdx.current) {
+      lastRenderedIdx.current = frameIdx;
+      renderFrame(frameIdx);
 
-    const frameNum = frameIdx + 1;
-    if (counterRef.current) {
-      counterRef.current.textContent = `${pad(frameNum)} / ${pad(TOTAL_FRAMES)}`;
+      const frameNum = frameIdx + 1;
+      if (counterRef.current) {
+        counterRef.current.textContent = `${pad(frameNum)} / ${pad(TOTAL_FRAMES)}`;
+      }
+      setCurrentFrameDisplay(frameNum);
     }
-    setCurrentFrameDisplay(frameNum);
 
     const progress = s.current / (TOTAL_FRAMES - 1);
     if (progressBarRef.current) {
       progressBarRef.current.style.width = `${Math.min(Math.max(progress * 100, 0), 100)}%`;
     }
 
-    s.rafId = requestAnimationFrame(tick);
+    if (shouldContinue) {
+      s.rafId = requestAnimationFrame(tick);
+    } else {
+      s.rafId = null;
+    }
   }, [renderFrame]);
+
+  const ensureLoop = useCallback(() => {
+    if (!animState.current.rafId && isVisible.current) {
+      animState.current.rafId = requestAnimationFrame(tick);
+    }
+  }, [tick]);
 
   // Handle Resize & High-DPI Scaling
   useEffect(() => {
@@ -179,8 +197,8 @@ export default function BackgroundVideoSection() {
       }
     }
 
-    // Start requestAnimationFrame loop
-    animState.current.rafId = requestAnimationFrame(tick);
+    // Start requestAnimationFrame loop if in view
+    ensureLoop();
 
     return () => {
       window.removeEventListener('resize', handleResize);
@@ -188,7 +206,30 @@ export default function BackgroundVideoSection() {
         cancelAnimationFrame(animState.current.rafId);
       }
     };
-  }, [renderFrame, tick]);
+  }, [renderFrame, ensureLoop]);
+
+  // Pause RAF when section is outside the viewport
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const inView = entry.isIntersecting;
+        isVisible.current = inView;
+        if (inView) {
+          ensureLoop();
+        } else if (animState.current.rafId) {
+          cancelAnimationFrame(animState.current.rafId);
+          animState.current.rafId = null;
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ensureLoop]);
 
   // Handle Scroll scrubbing & Smooth Dynamic Background Transition (About #FF2A2A -> Process #FFFFFF)
   useEffect(() => {
@@ -212,6 +253,7 @@ export default function BackgroundVideoSection() {
       }
 
       animState.current.target = progress * (TOTAL_FRAMES - 1);
+      ensureLoop();
 
       // Seamless background transition connecting About (#FF2A2A: 255, 42, 42) to Process (white: 255, 255, 255)
       const r = 255;
@@ -226,13 +268,14 @@ export default function BackgroundVideoSection() {
     onScroll();
 
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [ensureLoop]);
 
   // Toggle play/pause
   const togglePlay = () => {
     const nextState = !isPlaying;
     setIsPlaying(nextState);
     animState.current.isPlaying = nextState;
+    if (nextState) ensureLoop();
   };
 
   // Reset to first frame
@@ -242,6 +285,7 @@ export default function BackgroundVideoSection() {
     animState.current.isPlaying = false;
     setIsPlaying(false);
     renderFrame(0);
+    ensureLoop();
   };
 
   // Manual scrub slider
@@ -252,6 +296,7 @@ export default function BackgroundVideoSection() {
     animState.current.target = val - 1;
     animState.current.current = val - 1;
     renderFrame(val - 1);
+    ensureLoop();
   };
 
   return (

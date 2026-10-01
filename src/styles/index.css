@@ -7,6 +7,15 @@
   --bg-dark: #0a0a0a;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced Section Anchor Positioning for Smooth Scrolling */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 /* Custom Typography & Stroke Effects */
 .text-stroke-white {
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.9);

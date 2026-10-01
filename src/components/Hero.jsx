@@ -162,23 +162,23 @@ export default function Hero({ isReady }) {
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-4 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-[#ff2a2a] animate-pulse" />
             <span className="text-[11px] sm:text-xs font-mono font-bold tracking-wider text-white uppercase">
-              MCA Student &bull; AI/ML &amp; Software Developer
+              MCA Student &bull; Software Developer
             </span>
           </div>
 
           {/* Headings */}
           <div className="space-y-1 sm:space-y-2">
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-white/90">
-              Hi, I'm an
+              Hi, I'm a
             </h2>
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-black font-display tracking-tight uppercase text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/75">
-              AI/ML Engineer
+              Software Developer
             </h1>
           </div>
 
           {/* Subheading Intro */}
           <p className="mt-4 text-sm sm:text-base md:text-lg text-neutral-300 font-sans leading-relaxed max-w-xl font-normal">
-            I'm an aspiring AI/ML Engineer and Software Developer passionate about building intelligent, practical solutions with modern technologies.
+            I'm an aspiring Software Developer passionate about building intelligent, practical, and scalable software solutions with modern technologies.
           </p>
 
           {/* Action CTAs & Desktop Reel Control */}

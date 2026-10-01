@@ -42,7 +42,7 @@ const PROJECTS = [
     ],
     tech: ['Python', 'LangChain', 'ChromaDB', 'Sentence Transformers', 'Streamlit'],
     github: 'https://github.com/tharanishvaran',
-    liveUrl: 'https://smart-doc-ai-ttwo.onrender.com',
+    liveUrl: 'https://smart-document-ai-icgg.onrender.com',
     metrics: '99.2% Retrieval Accuracy',
     accentColor: '#ff2a2a',
     badge: 'AI & RAG Engine',
@@ -86,7 +86,6 @@ const PROJECTS = [
     ],
     tech: ['Python', 'Flask', 'SQLite', 'JavaScript', 'HTML5', 'CSS3', 'Session Auth'],
     github: 'https://github.com/tharanishvaran',
-    liveUrl: 'https://srms-portal.onrender.com',
     metrics: '3-Tier RBAC & Approval Engine',
     accentColor: '#38bdf8',
     badge: 'Python & Flask Platform',
@@ -108,7 +107,6 @@ const PROJECTS = [
     ],
     tech: ['React 18', 'Node.js', 'Express', 'SQLite (WAL)', 'REST API', 'JWT', 'Vanilla CSS'],
     github: 'https://github.com/tharanishvaran',
-    liveUrl: 'https://pharma-care-org.onrender.com',
     metrics: '8-Role Dual-Layer RBAC',
     accentColor: '#06b6d4',
     badge: 'Client Project / Full Stack',
@@ -138,7 +136,7 @@ const PROJECTS = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative w-full bg-[#0d0d0d] text-white py-32 px-6 md:px-12 overflow-hidden">
+    <section id="projects" className="relative w-full bg-[#0d0d0d] text-white py-32 px-6 md:px-12 overflow-hidden scroll-mt-20">
       {/* Dynamic Animated Background Glows */}
       <motion.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.18, 0.1] }}
@@ -188,20 +186,20 @@ export default function Projects() {
           {PROJECTS.map((project, idx) => (
             <motion.div
               key={project.id}
-              initial={{ opacity: 0, y: 60, scale: 0.92 }}
+              initial={{ opacity: 0, y: 40, scale: 0.96 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: '-50px' }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{
-                type: 'spring',
-                stiffness: 60,
-                damping: 14,
-                delay: idx * 0.14,
+                duration: 0.65,
+                delay: (idx % 2) * 0.12,
+                ease: [0.16, 1, 0.3, 1],
               }}
               whileHover={{
-                y: -10,
+                y: -8,
                 scale: 1.02,
-                transition: { duration: 0.3, ease: 'easeOut' },
+                transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
               }}
+              style={{ willChange: 'transform, opacity' }}
               className="flex flex-col justify-between rounded-3xl bg-[#141414] border border-neutral-800 p-6 sm:p-7 hover:border-[#ff2a2a]/70 transition-colors duration-500 shadow-xl hover:shadow-[0_25px_60px_rgba(255,42,42,0.22)] group relative overflow-hidden"
             >
               {/* Subtle Card Corner Highlight */}
@@ -225,10 +223,15 @@ export default function Projects() {
                         alt={project.title}
                         className="w-full h-full object-cover object-top"
                       />
-                      {project.liveUrl && (
+                      {project.liveUrl ? (
                         <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/link:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-mono text-xs font-bold backdrop-blur-[2px]">
                           <ExternalLink className="w-4 h-4 text-[#ff2a2a]" />
                           <span>Launch Live Demo</span>
+                        </div>
+                      ) : (
+                        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/link:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-mono text-xs font-bold backdrop-blur-[2px]">
+                          <Github className="w-4 h-4 text-white" />
+                          <span>View Repository</span>
                         </div>
                       )}
                     </a>
@@ -290,7 +293,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noreferrer"
                       className="block w-full h-full relative cursor-pointer group/link"
-                      title="Launch SMRMS Live Platform"
+                      title={project.liveUrl ? "Launch SMRMS Live Platform" : "View Source Code"}
                     >
                       <motion.div
                         whileHover={{ scale: 1.03 }}
@@ -306,7 +309,7 @@ export default function Projects() {
                             </span>
                           </div>
                           <span className="text-[9px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold">
-                            LIVE DEMO
+                            {project.liveUrl ? 'LIVE DEMO' : 'INSTITUTIONAL'}
                           </span>
                         </div>
 
@@ -330,8 +333,17 @@ export default function Projects() {
                         </div>
                       </motion.div>
                       <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/link:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-mono text-xs font-bold backdrop-blur-[2px]">
-                        <ExternalLink className="w-4 h-4 text-[#ff2a2a]" />
-                        <span>Launch Live Demo</span>
+                        {project.liveUrl ? (
+                          <>
+                            <ExternalLink className="w-4 h-4 text-[#ff2a2a]" />
+                            <span>Launch Live Demo</span>
+                          </>
+                        ) : (
+                          <>
+                            <Github className="w-4 h-4 text-white" />
+                            <span>View Repository</span>
+                          </>
+                        )}
                       </div>
                     </a>
                   ) : project.id === 'product-management' ? (
