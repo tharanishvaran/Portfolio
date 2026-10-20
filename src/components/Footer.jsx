@@ -91,10 +91,10 @@ export default function Footer() {
           {/* Left Column: Copyright */}
           <div>
             <p className="text-neutral-400">
-              &copy; 2026 <strong className="text-white">THARANISHVARAN R</strong>.
+              &copy; 2026 <strong className="text-white">THARANISH VARAN (Tharanishvaran)</strong>.
             </p>
             <p className="text-[11px] text-neutral-500 mt-0.5">
-              Aspiring Software Developer & MCA Student.
+              Freelance Full-Stack Developer &amp; MCA Student &bull; Pondicherry, India
             </p>
           </div>
 

@@ -176,8 +176,8 @@ export default function Projects() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-sm md:text-base text-neutral-400 font-sans max-w-md leading-relaxed"
           >
-            Production-tested software applications spanning full-stack client solutions, Generative AI RAG pipelines,
-            .NET enterprise desktop systems, and dynamic database engines.
+            Production-tested software by Tharanish Varan — spanning full-stack React and Node.js client solutions, Python Generative AI RAG pipelines,
+            .NET enterprise desktop systems, and dynamic PHP/MySQL database engines.
           </motion.p>
         </div>
 
@@ -220,7 +220,7 @@ export default function Projects() {
                         whileHover={{ scale: 1.08 }}
                         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                         src={project.image}
-                        alt={project.title}
+                        alt={`${project.title} — project by Tharanish Varan, freelance full-stack developer from Pondicherry`}
                         className="w-full h-full object-cover object-top"
                       />
                       {project.liveUrl ? (

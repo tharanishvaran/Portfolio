@@ -87,7 +87,7 @@ export default function About() {
                 {!imgError ? (
                   <img
                     src="/profile.png"
-                    alt="Tharanishvaran R"
+                    alt="Tharanish Varan — MCA Student and Freelance Full-Stack Developer from Pondicherry, India"
                     onError={() => setImgError(true)}
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
@@ -215,9 +215,9 @@ export default function About() {
               </p>
 
               <p className="text-white/90 text-sm sm:text-base leading-relaxed font-outfit font-light">
-                I engineer robust, production-ready software systems, solve intricate algorithmic problems, and build intelligent AI architectures. With foundational mastery in{' '}
+                As a <span className="font-semibold text-white">freelance software developer based in Pondicherry</span>, I engineer robust, production-ready software systems, solve intricate algorithmic problems, and build intelligent AI architectures. With foundational mastery in{' '}
                 <span className="font-semibold text-white">Java, Python, C, and Object-Oriented Programming</span>,
-                I architect desktop enterprise tools in .NET, dynamic database applications with MySQL, and high-accuracy Retrieval-Augmented Generation (RAG) pipelines with LangChain and ChromaDB.
+                I architect full-stack web applications with React and Node.js, .NET desktop enterprise tools, dynamic database applications with MySQL, and high-accuracy Retrieval-Augmented Generation (RAG) pipelines with LangChain and ChromaDB.
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-3">

@@ -162,7 +162,7 @@ export default function Hero({ isReady }) {
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-4 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-[#ff2a2a] animate-pulse" />
             <span className="text-[11px] sm:text-xs font-mono font-bold tracking-wider text-white uppercase">
-              MCA Student &bull; Software Developer
+              Tharanish Varan &bull; MCA Student &bull; Freelance Developer
             </span>
           </div>
 
@@ -178,7 +178,7 @@ export default function Hero({ isReady }) {
 
           {/* Subheading Intro */}
           <p className="mt-4 text-sm sm:text-base md:text-lg text-neutral-300 font-sans leading-relaxed max-w-xl font-normal">
-            I'm an aspiring Software Developer passionate about building intelligent, practical, and scalable software solutions with modern technologies.
+            I'm <strong className="text-white">Tharanish Varan</strong> — a freelance full-stack developer and MCA student from Pondicherry, passionate about building intelligent, practical, and scalable software solutions with React, Python, Java, and AI/ML technologies.
           </p>
 
           {/* Action CTAs & Desktop Reel Control */}
@@ -235,7 +235,7 @@ export default function Hero({ isReady }) {
               <source src="/ai-video.mp4" type="video/mp4" />
               <img
                 src="/tharanish.png"
-                alt="Tharanishvaran R"
+                alt="Tharanish Varan — Freelance Full-Stack Developer and MCA Student from Pondicherry"
                 className="w-full h-full object-cover"
               />
             </video>

@@ -1,4 +1,16 @@
+# robots.txt for https://tharanish-newportfolio.netlify.app/
+# Portfolio of Tharanish Varan — Freelance Full-Stack Developer & MCA Student
+
 User-agent: *
+Allow: /
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /.git/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://tharanish-newportfolio.netlify.app/sitemap.xml
