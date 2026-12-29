@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Sparkles, FileText } from 'lucide-react';
+
+const RESUME_URL = `${import.meta.env.BASE_URL}Tharanishvaran-AIML-Resume.pdf`;
 
 const NAV_LINKS = [
   { name: 'Home', href: '#home' },
@@ -72,12 +74,21 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Right Action CTA (Desktop) */}
-          <div className="hidden lg:flex items-center gap-4">
+          {/* Right Action CTAs (Desktop) */}
+          <div className="hidden lg:flex items-center gap-3">
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white/90 hover:text-white bg-white/5 border border-white/15 backdrop-blur-md transition-all duration-300 hover:bg-white/15 hover:border-white/40"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#ff2a2a]" />
+              <span>Resume</span>
+            </a>
             <a
               href="#contact"
               onClick={(e) => scrollToSection(e, '#contact')}
-              className="relative inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-white/5 border border-white/20 backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-black hover:border-white hover:shadow-[0_0_25px_rgba(255,42,42,0.6)] group"
+              className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#ff2a2a] border border-[#ff2a2a] transition-all duration-300 hover:bg-white hover:text-black hover:border-white hover:shadow-[0_0_25px_rgba(255,42,42,0.6)] group"
             >
               <span>Hire Me</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -120,13 +131,22 @@ export default function Navbar() {
                   </a>
                 ))}
 
-                <div className="pt-4 border-t border-white/10 mt-2">
+                <div className="pt-4 border-t border-white/10 mt-2 space-y-2.5">
+                  <a
+                    href={RESUME_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm tracking-wider uppercase transition-colors"
+                  >
+                    <FileText className="w-4 h-4 text-[#ff2a2a]" />
+                    <span>View Resume (PDF)</span>
+                  </a>
                   <a
                     href="#contact"
                     onClick={(e) => scrollToSection(e, '#contact')}
                     className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#ff2a2a] hover:bg-[#d91e1e] text-white font-bold text-sm tracking-wider uppercase shadow-[0_0_20px_rgba(255,42,42,0.5)] transition-colors"
                   >
-                    <span>Get In Touch</span>
+                    <span>Hire for Freelance</span>
                     <Sparkles className="w-4 h-4" />
                   </a>
                 </div>

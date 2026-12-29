@@ -1,7 +1,37 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Linkedin, Github, Check, Copy, Sparkles, Loader2, AlertCircle } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Linkedin,
+  Github,
+  Check,
+  Copy,
+  Sparkles,
+  Loader2,
+  AlertCircle,
+  Briefcase,
+  MessageCircle,
+  FileText,
+} from 'lucide-react';
 import confetti from 'canvas-confetti';
+
+const INQUIRY_TYPES = [
+  'Freelance Project',
+  'AI / ML Solution',
+  'Full-Time / Internship',
+  'General Query',
+];
+
+const PROJECT_SCOPES = [
+  'Business / Shop Website',
+  'Full-Stack Web App',
+  'AI / RAG Chatbot',
+  'E-Commerce Store',
+  'Other Custom Build',
+];
 
 export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -12,8 +42,13 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    inquiryType: 'Freelance Project',
+    projectScope: 'Business / Shop Website',
+    budget: '',
     message: '',
   });
+
+  const isFreelance = formData.inquiryType === 'Freelance Project' || formData.inquiryType === 'AI / ML Solution';
 
   const handleCopy = (text, type) => {
     navigator.clipboard.writeText(text);
@@ -32,18 +67,24 @@ export default function Contact() {
     setSubmitError(null);
 
     try {
-      // Send real email directly using your verified FormSubmit token
       const response = await fetch('https://formsubmit.co/ajax/b926979f7dcdf8df6f8db5577f83dea7', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
+          inquiry_type: formData.inquiryType,
+          ...(isFreelance
+            ? {
+                project_type: formData.projectScope,
+                budget_timeline: formData.budget || 'Not specified',
+              }
+            : {}),
           message: formData.message,
-          _subject: `🚀 New Portfolio Message from ${formData.name} (${formData.email})`,
+          _subject: `[${formData.inquiryType}] New Portfolio Message from ${formData.name}`,
           _template: 'table',
           _captcha: 'false',
         }),
@@ -71,13 +112,24 @@ export default function Contact() {
   };
 
   const mailtoUrl = `mailto:tharanishvaranr@gmail.com?subject=${encodeURIComponent(
-    `Portfolio Inquiry from ${formData.name || 'Visitor'}`
+    `[${formData.inquiryType}] Inquiry from ${formData.name || 'Visitor'}`
   )}&body=${encodeURIComponent(
-    `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    `Name: ${formData.name}\nEmail: ${formData.email}\nInquiry Type: ${formData.inquiryType}${
+      isFreelance ? `\nProject Type: ${formData.projectScope}\nBudget / Timeline: ${formData.budget || 'TBD'}` : ''
+    }\n\nMessage:\n${formData.message}`
+  )}`;
+
+  const whatsappUrl = `https://wa.me/919994421390?text=${encodeURIComponent(
+    `Hi Tharanish, I would like to hire you for a ${formData.inquiryType}${
+      isFreelance ? ` (${formData.projectScope})` : ''
+    }.`
   )}`;
 
   return (
-    <section id="contact" className="relative w-full bg-[#0a0a0a] text-white py-28 px-6 md:px-12 border-t border-neutral-900 overflow-hidden">
+    <section
+      id="contact"
+      className="relative w-full bg-[#0a0a0a] text-white py-28 px-6 md:px-12 border-t border-neutral-900 overflow-hidden"
+    >
       {/* Background Animated Accent Gradients */}
       <motion.div
         animate={{
@@ -105,11 +157,11 @@ export default function Contact() {
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-4"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ff2a2a]/10 border border-[#ff2a2a]/35 backdrop-blur-md mb-4"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#ff2a2a] animate-pulse" />
-                <span className="text-xs font-mono font-bold tracking-widest uppercase text-white/80">
-                  Initiate Dialogue
+                <Briefcase className="w-3.5 h-3.5 text-[#ff2a2a]" />
+                <span className="text-xs font-mono font-bold tracking-widest uppercase text-[#ff2a2a]">
+                  Hire for Freelance &amp; Full-Time
                 </span>
               </motion.div>
               <motion.h2
@@ -118,7 +170,7 @@ export default function Contact() {
                 viewport={{ once: true }}
                 className="text-4xl sm:text-5xl font-black font-display tracking-tight text-white"
               >
-                Let's Build Something <span className="text-[#ff2a2a]">Extraordinary</span>
+                Let's Build Your Next <span className="text-[#ff2a2a]">Project</span>
               </motion.h2>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -127,12 +179,11 @@ export default function Contact() {
                 transition={{ delay: 0.1 }}
                 className="mt-4 text-neutral-400 font-sans text-base leading-relaxed"
               >
-                Whether you're looking to hire a dedicated software developer, collaborate on an AI RAG architecture,
-                or discuss high-scale systems, I'm always open to meaningful opportunities.
+                Looking to hire a freelance developer for a business website, showroom storefront, full-stack web app, or AI/RAG solution? Reach out directly for a quote or to discuss full-time AI/ML roles.
               </motion.p>
             </div>
 
-            {/* Direct Contact Cards with Interactive Springs & Animations */}
+            {/* Direct Contact Cards */}
             <div className="space-y-4">
               {/* Email Card */}
               <motion.div
@@ -231,40 +282,63 @@ export default function Contact() {
               </motion.div>
             </div>
 
-            {/* Verified Social Connect Buttons */}
-            <div className="pt-2">
-              <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block mb-3">
-                Verified Social Channels
-              </span>
+            {/* Quick Freelance WhatsApp + Resume + Socials */}
+            <div className="space-y-4 pt-2">
               <div className="flex flex-wrap gap-3">
-                <motion.a
-                  whileHover={{ scale: 1.06, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  href="https://www.linkedin.com/in/tharanishvaran"
+                <a
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-5 py-2.5 rounded-full bg-[#141414] border border-neutral-800 hover:border-[#ff2a2a] text-xs font-mono font-semibold text-white flex items-center gap-2 hover:bg-[#ff2a2a] transition-all shadow-md hover:shadow-[0_0_20px_rgba(255,42,42,0.4)]"
+                  className="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-xs font-mono font-bold text-white flex items-center gap-2 transition-all shadow-md"
                 >
-                  <Linkedin className="w-4 h-4" />
-                  <span>LinkedIn Profile</span>
-                </motion.a>
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Hire on WhatsApp</span>
+                </a>
+                <a
+                  href={`${import.meta.env.BASE_URL}Tharanishvaran-AIML-Resume.pdf`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white hover:text-black border border-white/15 text-xs font-mono font-bold text-white flex items-center gap-2 transition-all"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>View Resume PDF</span>
+                </a>
+              </div>
 
-                <motion.a
-                  whileHover={{ scale: 1.06, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  href="https://github.com/tharanishvaran"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-5 py-2.5 rounded-full bg-[#141414] border border-neutral-800 hover:border-[#ff2a2a] text-xs font-mono font-semibold text-white flex items-center gap-2 hover:bg-[#ff2a2a] transition-all shadow-md hover:shadow-[0_0_20px_rgba(255,42,42,0.4)]"
-                >
-                  <Github className="w-4 h-4" />
-                  <span>GitHub Repos</span>
-                </motion.a>
+              <div>
+                <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block mb-3">
+                  Verified Social Channels
+                </span>
+                <div className="flex flex-wrap gap-3">
+                  <motion.a
+                    whileHover={{ scale: 1.06, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    href="https://www.linkedin.com/in/tharanishvaran"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-5 py-2.5 rounded-full bg-[#141414] border border-neutral-800 hover:border-[#ff2a2a] text-xs font-mono font-semibold text-white flex items-center gap-2 hover:bg-[#ff2a2a] transition-all shadow-md hover:shadow-[0_0_20px_rgba(255,42,42,0.4)]"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                    <span>LinkedIn Profile</span>
+                  </motion.a>
+
+                  <motion.a
+                    whileHover={{ scale: 1.06, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    href="https://github.com/tharanishvaran"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-5 py-2.5 rounded-full bg-[#141414] border border-neutral-800 hover:border-[#ff2a2a] text-xs font-mono font-semibold text-white flex items-center gap-2 hover:bg-[#ff2a2a] transition-all shadow-md hover:shadow-[0_0_20px_rgba(255,42,42,0.4)]"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>GitHub Repos</span>
+                  </motion.a>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Live Email Dispatch Form with Animated Glow */}
+          {/* Right Column: Live Email Dispatch Form */}
           <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -272,10 +346,17 @@ export default function Contact() {
               viewport={{ once: true }}
               className="p-8 sm:p-10 rounded-3xl bg-[#121212] border border-neutral-800 shadow-2xl relative overflow-hidden group hover:border-neutral-700 transition-colors"
             >
-              {/* Top Accent Gradient Bar */}
               <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#ff2a2a] to-transparent" />
-              <h3 className="text-2xl font-bold font-display text-white mb-2">Send a Message</h3>
-              <p className="text-xs font-mono text-neutral-400 mb-8">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 className="text-2xl font-bold font-display text-white">
+                  Hire Me / Send a Message
+                </h3>
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold">
+                  <Sparkles className="w-3 h-3" />
+                  Open for Freelance
+                </span>
+              </div>
+              <p className="text-xs font-mono text-neutral-400 mb-6">
                 Delivers directly to <span className="text-[#ff2a2a] font-semibold">tharanishvaranr@gmail.com</span>.
               </p>
 
@@ -284,23 +365,30 @@ export default function Contact() {
                   <div className="w-16 h-16 rounded-full bg-[#ff2a2a]/20 border border-[#ff2a2a] text-[#ff2a2a] flex items-center justify-center mx-auto">
                     <Check className="w-8 h-8" />
                   </div>
-                  <h4 className="text-2xl font-bold font-display text-white">Message Delivered to Your Inbox!</h4>
+                  <h4 className="text-2xl font-bold font-display text-white">Inquiry Delivered!</h4>
                   <p className="text-sm text-neutral-300 max-w-md mx-auto">
-                    Thank you for reaching out, <strong className="text-white">{formData.name || 'Friend'}</strong>. Your message has been dispatched directly to <span className="text-[#ff2a2a] font-mono">tharanishvaranr@gmail.com</span>.
+                    Thank you for reaching out, <strong className="text-white">{formData.name || 'Friend'}</strong>. Your <strong className="text-white">{formData.inquiryType}</strong> message has been dispatched directly to <span className="text-[#ff2a2a] font-mono">tharanishvaranr@gmail.com</span>.
                   </p>
                   <button
                     type="button"
                     onClick={() => {
                       setFormSubmitted(false);
-                      setFormData({ name: '', email: '', message: '' });
+                      setFormData({
+                        name: '',
+                        email: '',
+                        inquiryType: 'Freelance Project',
+                        projectScope: 'Business / Shop Website',
+                        budget: '',
+                        message: '',
+                      });
                     }}
                     className="mt-4 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-mono uppercase tracking-wider text-white transition-colors cursor-pointer"
                   >
-                    Send Another Note
+                    Send Another Inquiry
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-5">
                   {submitError && (
                     <div className="p-4 rounded-xl bg-red-950/50 border border-red-500/40 text-red-200 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
@@ -316,7 +404,67 @@ export default function Contact() {
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {/* Inquiry Type Selector */}
+                  <div>
+                    <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
+                      What would you like to discuss?
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      {INQUIRY_TYPES.map((type) => (
+                        <button
+                          key={type}
+                          type="button"
+                          onClick={() => setFormData({ ...formData, inquiryType: type })}
+                          className={`px-3.5 py-2 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer ${
+                            formData.inquiryType === type
+                              ? 'bg-[#ff2a2a] border-[#ff2a2a] text-white shadow-[0_0_15px_rgba(255,42,42,0.4)]'
+                              : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:border-neutral-600 hover:text-white'
+                          }`}
+                        >
+                          {type}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Freelance Project Extra Fields */}
+                  {isFreelance && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
+                          Project Type
+                        </label>
+                        <select
+                          disabled={isSubmitting}
+                          value={formData.projectScope}
+                          onChange={(e) => setFormData({ ...formData, projectScope: e.target.value })}
+                          className="w-full px-4 py-3.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white focus:outline-none focus:border-[#ff2a2a] focus:ring-1 focus:ring-[#ff2a2a] transition-colors text-sm font-sans disabled:opacity-50"
+                        >
+                          {PROJECT_SCOPES.map((scope) => (
+                            <option key={scope} value={scope}>
+                              {scope}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
+                          Budget / Timeline (Optional)
+                        </label>
+                        <input
+                          type="text"
+                          disabled={isSubmitting}
+                          value={formData.budget}
+                          onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                          placeholder="e.g. ₹15k–₹30k • 2 weeks"
+                          className="w-full px-4 py-3.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-[#ff2a2a] focus:ring-1 focus:ring-[#ff2a2a] transition-colors text-sm font-sans disabled:opacity-50"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
                         Your Name *
@@ -327,7 +475,7 @@ export default function Contact() {
                         disabled={isSubmitting}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="e.g. Alex Morgan"
+                        placeholder="e.g. Karthik S."
                         className="w-full px-4 py-3.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-[#ff2a2a] focus:ring-1 focus:ring-[#ff2a2a] transition-colors text-sm font-sans disabled:opacity-50"
                       />
                     </div>
@@ -342,7 +490,7 @@ export default function Contact() {
                         disabled={isSubmitting}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="e.g. alex@company.com"
+                        placeholder="e.g. karthik@business.com"
                         className="w-full px-4 py-3.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-[#ff2a2a] focus:ring-1 focus:ring-[#ff2a2a] transition-colors text-sm font-sans disabled:opacity-50"
                       />
                     </div>
@@ -354,11 +502,15 @@ export default function Contact() {
                     </label>
                     <textarea
                       required
-                      rows={5}
+                      rows={4}
                       disabled={isSubmitting}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Describe your project, job opportunity, timeline, or query..."
+                      placeholder={
+                        isFreelance
+                          ? 'Tell me about your business, website/app features you need, and preferred launch date...'
+                          : 'Describe the role, opportunity, or message...'
+                      }
                       className="w-full px-4 py-3.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-[#ff2a2a] focus:ring-1 focus:ring-[#ff2a2a] transition-colors text-sm font-sans resize-none disabled:opacity-50"
                     />
                   </div>
@@ -371,11 +523,11 @@ export default function Contact() {
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Sending to your inbox...</span>
+                        <span>Sending inquiry...</span>
                       </>
                     ) : (
                       <>
-                        <span>Send Message</span>
+                        <span>{isFreelance ? 'Request Freelance Quote' : 'Send Message'}</span>
                         <Send className="w-4 h-4" />
                       </>
                     )}

@@ -8,7 +8,7 @@ const PROCESS_STEPS = [
     title: 'Define',
     tagline: 'Requirements Analysis & Architecture Strategy',
     description:
-      'Deep dive into business logic, relational schemas (MySQL / SQL Server), algorithmic workflows (Java / C), and AI RAG pipelines (Python, LangChain, ChromaDB) for clean execution.',
+      'Deep dive into business logic, relational schemas (MySQL / MongoDB), web architecture (React / Node / PHP), and AI RAG pipelines (FastAPI, ChromaDB, Claude API) for clean execution.',
     icon: Search,
     rotation: 'rotate-1 md:rotate-2',
     position: 'md:translate-x-12 lg:translate-x-20',
@@ -32,12 +32,12 @@ const PROCESS_STEPS = [
     title: 'Build',
     tagline: 'Software Engineering & AI Integration',
     description:
-      'Writing clean, maintainable, and high-performance code across Python RAG systems, .NET enterprise desktop applications, PHP web engines, and optimized SQL queries.',
+      'Writing clean, maintainable, and high-performance code across freelance client websites, full-stack React & Node.js / PHP web apps, FastAPI AI RAG systems, and optimized MySQL queries.',
     icon: Code2,
     rotation: 'rotate-1 md:rotate-2',
     position: 'md:translate-x-12 lg:translate-x-20',
     align: 'right',
-    deliverables: ['.NET & C# Desktop Apps', 'LangChain / ChromaDB RAG', 'ACID-Compliant MySQL'],
+    deliverables: ['React & Node.js / FastAPI', 'ChromaDB & Claude RAG', 'MySQL & PHP Backends'],
   },
   {
     step: '04',

@@ -3,7 +3,6 @@ import { AnimatePresence } from 'framer-motion';
 import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import About from './components/About';
-import BackgroundVideoSection from './components/BackgroundVideoSection';
 import ProcessTimeline from './components/ProcessTimeline';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
@@ -35,13 +34,10 @@ export default function App() {
           {/* 3. About Section */}
           <About />
 
-          {/* 4. Dedicated Background Video / Frame Sequence Section */}
-          <BackgroundVideoSection />
-
-          {/* 5. Process Timeline Section */}
+          {/* 4. Process Timeline Section */}
           <ProcessTimeline />
 
-        {/* 5. Projects Showcase featuring SMRMS Portal, PondyTechFix, SmartDoc AI, EPMS, .NET Desktop App & Cricket Scorer */}
+          {/* 5. Projects Showcase */}
         <Projects />
 
         {/* 6. Technical Matrix, Education Timeline & Verified Certifications */}

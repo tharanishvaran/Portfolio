@@ -26,12 +26,12 @@ Welcome to the personal portfolio repository of **Tharanishvaran R**, an MCA stu
 
 ## 💻 Featured Projects
  
-1. **PondyTechFix** ([Live Demo](https://pondy-techfix.onrender.com/) • [GitHub](https://github.com/tharanishvaran/PondyTechFix)) — Full-stack PC repair & custom rig management platform built for a client with React, Node.js, Express, SQLite, Prisma, and Tailwind CSS. Features 11-stage repair tracking, live PC component compatibility checker, AI diagnostic troubleshooter, digital GST invoicing, and RBAC admin dashboard.
-2. **SmartDoc AI** ([Live Demo](https://smart-document-ai-icgg.onrender.com) • [GitHub](https://github.com/tharanishvaran)) — Intelligent Retrieval-Augmented Generation (RAG) Question-Answering system built with LangChain, ChromaDB, Sentence Transformers, and Streamlit.
-3. **Cricket Scorer Platform** ([Live Demo](https://cricketscorertharanish.netlify.app) • [GitHub](https://github.com/tharanishvaran)) — Dynamic ball-by-ball match scoring and automated scorecard generation web platform with MySQL persistence.
-4. **Digital Staff Monthly Activity Report Management System (SMRMS)** ([GitHub](https://github.com/tharanishvaran)) — Full-stack institutional staff reporting and activity review system built with Python, Flask, SQLite, HTML5, CSS3, and JavaScript. Features 3-tier RBAC (Admin, HOD, Staff), dynamic activity entry across multiple categories with evidence uploads, draft saving, multi-stage approval/rejection workflows, and departmental performance analytics dashboards.
-5. **Enterprise Pharmaceutical Management System (EPMS)** ([GitHub](https://github.com/tharanishvaran)) — Multi-tier role-based healthcare and pharmacy dispensing platform built for client operations with React 18, Node.js, Express, SQLite (WAL mode), and Vanilla CSS. Features 8-role zero-trust RBAC, automated batch & 90-day expiry surveillance, high-speed atomic POS checkout, and field medical representative sales quota analytics.
-6. **Product & Employee Management System** ([GitHub](https://github.com/tharanishvaran)) — Comprehensive .NET desktop application built with C#, Windows Forms, and MySQL for enterprise inventory control.
+1. **Pondy TechFix** *(Freelance Client Project)* ([Live Demo](https://pondy-techfix.onrender.com/) • [GitHub](https://github.com/tharanishvaran/PondyTechFix)) — Full-stack computer service & e-commerce platform built with React.js, Node.js, Express.js, MySQL, REST APIs, and JWT authentication.
+2. **SmartDoc AI** ([Live Demo](https://smart-document-ai-icgg.onrender.com) • [GitHub](https://github.com/tharanishvaran)) — AI-powered Retrieval-Augmented Generation (RAG) learning platform built with Python, FastAPI, React.js, MySQL, ChromaDB, Sentence-Transformers, and the Anthropic Claude API.
+3. **Angalamman Blue Metals** *(Freelance Client Project)* ([Live Demo](https://angalamman-blue-metals.onrender.com/)) — Responsive construction materials shop website for Sri Angalamman Blue Metals, Puducherry with direct phone/WhatsApp tipper delivery inquiries.
+4. **Subam Pattu Center** *(Freelance Client Project)* ([Live Demo](https://subampattucenter.in/)) — Custom silk saree retail showroom website for Subam Pattu Center, Siruvanthadu, deployed on a live custom domain.
+5. **Bakkiyam Pattu Center** *(Freelance Client Project)* ([Live Demo](https://bakkiyam-pattu-center.onrender.com/)) — Heritage silk saree showroom and bridal storefront website for Bakkiyam Pattu Center, Siruvanthadu.
+6. **Cricket Scorer** *(Freelance Client Project)* ([Live Demo](https://cricketscorertharanish.netlify.app) • [GitHub](https://github.com/tharanishvaran)) — Real-time ball-by-ball match scoring & scorecard web app with PHP, MySQL, JavaScript, and localStorage state persistence.
 
 ---
 

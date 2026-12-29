@@ -27,11 +27,11 @@ export default function Footer() {
               Core Disciplines
             </span>
             <ul className="space-y-1.5 text-xs font-mono tracking-widest text-[#D4D4D4] uppercase">
-              <li className="hover:text-white transition-colors">&bull; Full Stack Software Development</li>
-              <li className="hover:text-white transition-colors">&bull; Python & AI RAG Systems</li>
-              <li className="hover:text-white transition-colors">&bull; .NET Desktop Enterprise Systems</li>
-              <li className="hover:text-white transition-colors">&bull; MySQL & Relational DB Architecture</li>
-              <li className="hover:text-white transition-colors">&bull; Algorithmic Engineering (Java/C)</li>
+              <li className="hover:text-white transition-colors">&bull; Freelance Client Websites &amp; Showrooms</li>
+              <li className="hover:text-white transition-colors">&bull; Full-Stack Web Apps (React / Node / PHP)</li>
+              <li className="hover:text-white transition-colors">&bull; AI &amp; RAG Systems (FastAPI / ChromaDB)</li>
+              <li className="hover:text-white transition-colors">&bull; MySQL &amp; Vector Database Architecture</li>
+              <li className="hover:text-white transition-colors">&bull; Cloud Hosting (AWS, Render &amp; Netlify)</li>
             </ul>
           </div>
 
@@ -45,14 +45,23 @@ export default function Footer() {
               <p className="text-xs font-mono text-neutral-400">BCA Graduate &bull; St. Joseph's College</p>
               <p className="text-xs font-mono text-neutral-400">Villupuram, Tamil Nadu, India</p>
             </div>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
                 onClick={scrollToProjects}
                 className="inline-flex items-center gap-1.5 text-xs font-mono font-bold tracking-wider text-white underline underline-offset-4 decoration-[#ff2a2a] hover:text-[#ff2a2a] transition-colors group"
               >
-                <span>Explore Featured Work</span>
+                <span>Explore Live Projects</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              <a
+                href={`${import.meta.env.BASE_URL}Tharanishvaran-AIML-Resume.pdf`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-bold tracking-wider text-neutral-300 underline underline-offset-4 decoration-neutral-600 hover:text-white hover:decoration-[#ff2a2a] transition-colors"
+              >
+                <span>Resume (PDF)</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
@@ -63,11 +72,18 @@ export default function Footer() {
               Engagement Status
             </span>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800">
-              <span className="w-2 h-2 rounded-full bg-[#ff2a2a] animate-pulse" />
-              <span className="text-xs font-mono text-white">Available Worldwide</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-xs font-mono text-white">Open for Freelance Projects</span>
             </div>
             <p className="text-xs font-mono text-neutral-400">Current Year: 2026</p>
             <p className="text-xs font-mono text-neutral-300">+91 9994421390</p>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#ff2a2a] hover:text-white transition-colors"
+            >
+              <span>Hire Me for a Project</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
 

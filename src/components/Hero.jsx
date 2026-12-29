@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Pause, ChevronDown, Sparkles, ArrowRight, Volume2, VolumeX, RotateCcw } from 'lucide-react';
+import { Play, Pause, ChevronDown, Sparkles, ArrowRight, Volume2, VolumeX, RotateCcw, FileText } from 'lucide-react';
 
 export default function Hero({ isReady }) {
   const videoRef = useRef(null);
@@ -275,15 +275,26 @@ export default function Hero({ isReady }) {
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
 
-            {/* Secondary CTA: Contact Me */}
+            {/* Secondary CTA: Hire for Freelance */}
             <button
               type="button"
               onClick={() => scrollTo('#contact')}
               className="px-5 py-3 sm:px-7 sm:py-3.5 rounded-full bg-black/60 border border-white/25 backdrop-blur-xl text-white font-semibold text-[11px] sm:text-sm uppercase tracking-wider transition-all duration-300 hover:bg-white/20 hover:border-white/50 active:scale-95 flex items-center gap-2 cursor-pointer"
             >
-              <span>Contact Me</span>
+              <span>Hire for Freelance</span>
               <Sparkles className="w-4 h-4 text-[#ff2a2a]" />
             </button>
+
+            {/* Resume PDF Link */}
+            <a
+              href={`${import.meta.env.BASE_URL}Tharanishvaran-AIML-Resume.pdf`}
+              target="_blank"
+              rel="noreferrer"
+              className="px-4 py-3 sm:px-5 sm:py-3.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xl text-white font-semibold text-[11px] sm:text-sm uppercase tracking-wider transition-all duration-300 hover:bg-white hover:text-black active:scale-95 flex items-center gap-1.5"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#ff2a2a]" />
+              <span>Resume</span>
+            </a>
 
             {/* Mobile Play / Pause / Replay Pill Button */}
             <button
